@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    --color-aclc-blue: #1E3A8A;
+    --color-aclc-red: #DC2626;
+    --color-aclc-white: #FFFFFF;
+}
+
+@layer base {
+    body {
+        min-height: 100vh;
+    }
+
+    ::selection {
+        background: color-mix(in oklab, var(--color-aclc-blue) 65%, white);
+        color: white;
+    }
+}
+
+@layer components {
+    .font-display {
+        font-family: var(--font-display);
+    }
+}
