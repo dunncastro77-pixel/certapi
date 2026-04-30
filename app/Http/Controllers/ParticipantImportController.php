@@ -6,22 +6,40 @@ use App\Http\Requests\ImportParticipantsRequest;
 use App\Imports\ParticipantsImport;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use Throwable;
 
 class ParticipantImportController extends Controller
 {
     public function preview(ImportParticipantsRequest $request, Event $event): RedirectResponse
     {
-        $import = new ParticipantsImport();
-        Excel::import($import, $request->file('participants_file'));
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
 
-        $rows = collect($import->rows());
+        $import = new ParticipantsImport;
+
+        try {
+            Excel::import($import, $request->file('participants_file'));
+        } catch (Throwable) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['participants_file' => 'The uploaded file could not be read. Please use a CSV, XLSX, or XLS file with the sample columns shown below.']);
+        }
+
+        $existingEmails = $event->participants()->pluck('email')->all();
+        $rows = collect($import->rows())
+            ->reject(fn (array $row): bool => in_array($row['email'], $existingEmails, true))
+            ->values();
         $combinedCount = $event->participants()->count() + $rows->count();
 
         if ($rows->isEmpty()) {
             return redirect()
                 ->route('events.show', $event)
-                ->withErrors(['participants_file' => 'The uploaded file did not contain any valid participants.']);
+                ->withErrors(['participants_file' => 'The uploaded file did not contain any valid new Gmail participants.']);
         }
 
         if ($combinedCount > $event->max_participants) {
@@ -39,6 +57,12 @@ class ParticipantImportController extends Controller
 
     public function store(Event $event): RedirectResponse
     {
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
+
         $rows = collect(session()->get($this->previewSessionKey($event), []));
 
         if ($rows->isEmpty()) {
@@ -70,9 +94,15 @@ class ParticipantImportController extends Controller
             ->with('status', 'Imported participants saved successfully.');
     }
 
-    public function destroy(Event $event): RedirectResponse
+    public function destroy(Request $request, Event $event): RedirectResponse
     {
-        session()->forget($this->previewSessionKey($event));
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
+
+        $request->session()->forget($this->previewSessionKey($event));
 
         return redirect()
             ->route('events.show', $event)

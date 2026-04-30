@@ -47,3 +47,53 @@ test('admin can create update and delete an event', function () {
         'id' => $event->id,
     ]);
 });
+
+test('generated events cannot be edited or deleted', function () {
+    $admin = Admin::factory()->create();
+    $event = Event::factory()->create([
+        'generated_at' => now(),
+        'title' => 'Security Seminar',
+    ]);
+
+    actingAs($admin)
+        ->get(route('events.edit', $event))
+        ->assertRedirect(route('events.show', $event))
+        ->assertInvalid(['event' => 'closed']);
+
+    actingAs($admin)
+        ->put(route('events.update', $event), [
+            'title' => 'Security Seminar Updated',
+            'event_date' => '2026-05-31',
+            'description' => 'Updated description.',
+            'organizer_name' => 'ACLC Main Campus',
+            'max_participants' => 250,
+        ])
+        ->assertRedirect(route('events.show', $event))
+        ->assertInvalid(['event' => 'closed']);
+
+    actingAs($admin)
+        ->delete(route('events.destroy', $event))
+        ->assertRedirect(route('events.show', $event))
+        ->assertInvalid(['event' => 'closed']);
+
+    $this->assertDatabaseHas('events', [
+        'id' => $event->id,
+        'title' => 'Security Seminar',
+        'max_participants' => 300,
+    ]);
+});
+
+test('event cards do not show percentage progress badges', function () {
+    $admin = Admin::factory()->create();
+
+    Event::factory()->create([
+        'generated_at' => now(),
+        'title' => 'Security Seminar',
+    ]);
+
+    actingAs($admin)
+        ->get(route('events.index'))
+        ->assertOk()
+        ->assertSee('Security Seminar')
+        ->assertDontSee('Done');
+});

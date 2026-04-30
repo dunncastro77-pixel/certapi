@@ -10,7 +10,7 @@
         <input id="event_date" name="event_date" type="date" value="{{ old('event_date', optional($event->event_date)->format('Y-m-d')) }}" required class="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white outline-none transition focus:border-blue-400/60 focus:ring-2 focus:ring-blue-500/20">
     </div>
     <div>
-        <label for="organizer_name" class="mb-2 block text-sm font-medium text-slate-200">Organizer Name</label>
+        <label for="organizer_name" class="mb-2 block text-sm font-medium text-slate-200">Facilitator</label>
         <input id="organizer_name" name="organizer_name" type="text" value="{{ old('organizer_name', $event->organizer_name) }}" required class="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white outline-none transition focus:border-blue-400/60 focus:ring-2 focus:ring-blue-500/20">
     </div>
     <div>
@@ -24,7 +24,7 @@
 </div>
 
 <div class="mt-6 flex flex-wrap gap-3">
-    <button type="submit" class="rounded-2xl bg-[linear-gradient(135deg,#1E3A8A_0%,#2563EB_70%,#DC2626_100%)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white shadow-lg shadow-blue-950/30">
+    <button type="submit" class="rounded-2xl bg-[linear-gradient(135deg,#1E3A8A_0%,#2563EB_70%,#DC2626_100%)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white shadow-sm shadow-black/20">
         {{ $submitLabel }}
     </button>
     <a href="{{ $cancelUrl }}" class="rounded-2xl border border-white/10 px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition hover:bg-white/5 hover:text-white">

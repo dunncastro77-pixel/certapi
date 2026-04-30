@@ -20,7 +20,12 @@ class EventController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('events.index', compact('events'));
+        return view('events.index', [
+            'events' => $events,
+            'event' => new Event([
+                'max_participants' => 300,
+            ]),
+        ]);
     }
 
     public function create(): View
@@ -67,13 +72,25 @@ class EventController extends Controller
         return view('events.show', compact('event', 'participants', 'importPreviewRows', 'recentCertificates'));
     }
 
-    public function edit(Event $event): View
+    public function edit(Event $event): View|RedirectResponse
     {
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
+
         return view('events.edit', compact('event'));
     }
 
     public function update(UpdateEventRequest $request, Event $event): RedirectResponse
     {
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
+
         $event->update([
             ...$request->validated(),
             'max_participants' => $request->integer('max_participants', 300),
@@ -86,6 +103,12 @@ class EventController extends Controller
 
     public function destroy(Event $event): RedirectResponse
     {
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
+
         $event->delete();
 
         return redirect()

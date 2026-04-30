@@ -9,7 +9,7 @@
         </div>
     </x-slot>
 
-    <div class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-black/20 backdrop-blur">
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900/80 p-6 shadow-sm shadow-black/10">
         @include('certificates.partials.canvas', ['certificate' => $preview, 'forPdf' => false])
     </div>
 </x-app-layout>

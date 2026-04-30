@@ -65,12 +65,17 @@ class Event extends Model
         return max(0, $this->max_participants - $participantCount);
     }
 
-    public function statusLabel(): string
+    public function hasGeneratedCertificates(): bool
     {
         $participantCount = (int) ($this->participants_count ?? $this->participants()->count());
         $certificateCount = (int) ($this->certificates_count ?? $this->certificates()->count());
 
-        if ($participantCount > 0 && $participantCount === $certificateCount) {
+        return $this->generated_at !== null || ($participantCount > 0 && $participantCount === $certificateCount);
+    }
+
+    public function statusLabel(): string
+    {
+        if ($this->hasGeneratedCertificates()) {
             return 'Generated';
         }
 

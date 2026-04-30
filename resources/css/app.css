@@ -29,3 +29,10 @@
         font-family: var(--font-display);
     }
 }
+
+@layer utilities {
+    .content-auto {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 280px;
+    }
+}

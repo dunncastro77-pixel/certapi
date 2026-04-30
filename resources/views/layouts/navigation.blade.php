@@ -1,4 +1,4 @@
-<aside class="border-b border-white/10 bg-slate-950/70 px-4 py-5 backdrop-blur lg:min-h-screen lg:border-b-0 lg:border-r lg:px-6 lg:py-8">
+<aside class="border-b border-white/10 bg-slate-950 px-4 py-5 lg:min-h-screen lg:border-b-0 lg:border-r lg:px-6 lg:py-8">
     <div class="flex items-center justify-between lg:mb-10 lg:block">
         <x-application-logo />
 
@@ -13,17 +13,17 @@
     <div class="mt-5 grid gap-2 lg:mt-0">
         <a href="{{ route('dashboard') }}" @class([
             'rounded-2xl px-4 py-3 text-sm font-medium transition',
-            'bg-blue-600 text-white shadow-lg shadow-blue-900/40' => request()->routeIs('dashboard'),
+            'bg-blue-600 text-white' => request()->routeIs('dashboard'),
             'text-slate-300 hover:bg-white/5 hover:text-white' => ! request()->routeIs('dashboard'),
         ])>Dashboard</a>
         <a href="{{ route('events.index') }}" @class([
             'rounded-2xl px-4 py-3 text-sm font-medium transition',
-            'bg-blue-600 text-white shadow-lg shadow-blue-900/40' => request()->routeIs('events.*'),
+            'bg-blue-600 text-white' => request()->routeIs('events.*'),
             'text-slate-300 hover:bg-white/5 hover:text-white' => ! request()->routeIs('events.*'),
         ])>Events</a>
         <a href="{{ route('register') }}" @class([
             'rounded-2xl px-4 py-3 text-sm font-medium transition',
-            'bg-red-600 text-white shadow-lg shadow-red-950/40' => request()->routeIs('register'),
+            'bg-red-600 text-white' => request()->routeIs('register'),
             'text-slate-300 hover:bg-white/5 hover:text-white' => ! request()->routeIs('register'),
         ])>Add Admin</a>
     </div>

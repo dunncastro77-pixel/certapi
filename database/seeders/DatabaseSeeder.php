@@ -16,11 +16,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Admin::query()->firstOrCreate(
+        Admin::query()->updateOrCreate(
             ['email' => 'admin@aclc.local'],
             [
                 'name' => 'ACLC Administrator',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('aclc2026'),
             ],
         );
     }

@@ -5,7 +5,7 @@ Your certificate for **{{ $certificate->event->title }}** is ready.
 
 Event Date: {{ $certificate->event->event_date->format('F d, Y') }}
 
-Organizer: {{ $certificate->event->organizer_name }}
+Facilitator: {{ $certificate->event->organizer_name }}
 
 Certificate ID: {{ $certificate->certificate_id }}
 
@@ -13,7 +13,7 @@ Certificate ID: {{ $certificate->certificate_id }}
 Verify Certificate
 </x-mail::button>
 
-Your personalized PDF certificate is attached to this email.
+Your personalized image certificate is attached to this email.
 
 Thanks,<br>
 {{ config('app.name') }}

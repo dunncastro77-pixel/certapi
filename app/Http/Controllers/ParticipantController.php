@@ -11,6 +11,12 @@ class ParticipantController extends Controller
 {
     public function store(StoreParticipantRequest $request, Event $event): RedirectResponse
     {
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
+
         $event->participants()->create($request->validated());
 
         return redirect()
@@ -21,6 +27,12 @@ class ParticipantController extends Controller
     public function destroy(Event $event, Participant $participant): RedirectResponse
     {
         abort_unless($participant->event_id === $event->id, 404);
+
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
 
         $participant->delete();
 

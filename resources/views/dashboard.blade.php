@@ -9,7 +9,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('events.create') }}" class="inline-flex items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#1E3A8A_0%,#2563EB_70%,#DC2626_100%)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white shadow-xl shadow-blue-950/30">
+            <a href="{{ route('events.create') }}" class="inline-flex items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#1E3A8A_0%,#2563EB_70%,#DC2626_100%)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-white shadow-sm shadow-black/20">
                 Create Event
             </a>
         </div>
@@ -34,7 +34,7 @@
         </div>
     </div>
 
-    <div class="mt-8 rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-black/20 backdrop-blur">
+    <div class="mt-8 rounded-[2rem] border border-white/10 bg-slate-900/80 p-6 shadow-sm shadow-black/10">
         <div class="mb-5 flex items-center justify-between">
             <div>
                 <p class="text-sm font-semibold uppercase tracking-[0.3em] text-slate-400">Event History</p>

@@ -26,7 +26,7 @@
                 Keep me signed in on this device
             </label>
 
-            <button type="submit" class="w-full rounded-2xl bg-[linear-gradient(135deg,#1E3A8A_0%,#2563EB_70%,#DC2626_100%)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white shadow-lg shadow-blue-950/40 transition hover:translate-y-[-1px]">
+            <button type="submit" class="w-full rounded-2xl bg-[linear-gradient(135deg,#1E3A8A_0%,#2563EB_70%,#DC2626_100%)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white shadow-sm shadow-black/20 transition hover:bg-blue-600">
                 Log In
             </button>
         </form>

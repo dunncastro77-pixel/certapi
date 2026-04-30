@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Certificate;
 use App\Models\Event;
+use App\Models\Participant;
 use App\Services\CertificateGeneratorService;
 use App\Services\CertificateMailerService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\View\View;
 use ZipArchive;
 
 class CertificateController extends Controller
@@ -18,18 +20,27 @@ class CertificateController extends Controller
         private readonly CertificateMailerService $certificateMailer,
     ) {}
 
-    public function preview(Request $request, Event $event)
+    public function preview(Request $request, Event $event): View|RedirectResponse
     {
-        $participant = $event->participants()
-            ->with('certificate')
-            ->when(
-                $request->filled('participant'),
-                fn ($query) => $query->whereKey($request->integer('participant')),
-                fn ($query) => $query->orderBy('last_name')->orderBy('first_name'),
-            )
-            ->firstOrFail();
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
 
-        $template = $request->string('template')->toString() ?: ($participant->certificate?->template ?? 'blue');
+        $participantQuery = $event->participants()->with('certificate');
+
+        $participant = $request->filled('participant')
+            ? $participantQuery->whereKey($request->integer('participant'))->firstOrFail()
+            : $participantQuery->orderBy('last_name')->orderBy('first_name')->first();
+
+        $participant ??= new Participant([
+            'first_name' => 'Sample',
+            'last_name' => 'Participant',
+            'email' => 'sample@aclc.local',
+        ]);
+
+        $template = $request->string('template')->toString() ?: ($participant->certificate?->template ?? 'theme_1');
         $preview = $this->certificateGenerator->previewData($event, $participant, $template);
 
         return view('certificates.preview', compact('event', 'participant', 'template', 'preview'));
@@ -37,17 +48,20 @@ class CertificateController extends Controller
 
     public function generate(Request $request, Event $event): RedirectResponse
     {
-        $template = $request->string('template')->toString() ?: 'blue';
-        $sendEmails = $request->boolean('send_emails');
+        if ($event->hasGeneratedCertificates()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->withErrors(['event' => 'This event is closed because certificates have already been generated.']);
+        }
+
+        $template = $request->string('template')->toString() ?: 'theme_1';
         $generated = 0;
 
         foreach ($event->participants()->with('certificate')->get() as $participant) {
             $certificate = $this->certificateGenerator->generate($event, $participant, $template);
             $generated++;
 
-            if ($sendEmails) {
-                $this->certificateMailer->send($certificate);
-            }
+            $this->certificateMailer->send($certificate);
         }
 
         if ($generated > 0) {
@@ -56,7 +70,7 @@ class CertificateController extends Controller
 
         return redirect()
             ->route('events.show', $event)
-            ->with('status', $sendEmails ? 'Certificates generated and emailed successfully.' : 'Certificates generated successfully.');
+            ->with('status', 'Certificates generated and emailed successfully.');
     }
 
     public function download(Event $event, Certificate $certificate)
@@ -80,7 +94,7 @@ class CertificateController extends Controller
         File::ensureDirectoryExists($zipDirectory);
 
         $zipPath = $zipDirectory.'/event-'.$event->id.'-certificates.zip';
-        $zip = new ZipArchive();
+        $zip = new ZipArchive;
         $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
 
         foreach ($event->certificates as $certificate) {

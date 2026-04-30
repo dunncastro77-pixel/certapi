@@ -32,7 +32,7 @@ Route::middleware('auth')->group(function (): void {
 
     Route::post('/events/{event}/participants/import/preview', [ParticipantImportController::class, 'preview'])->name('events.participants.import.preview');
     Route::post('/events/{event}/participants/import/store', [ParticipantImportController::class, 'store'])->name('events.participants.import.store');
-    Route::delete('/events/{event}/participants/import', [ParticipantImportController::class, 'destroy'])->name('events.participants.import.destroy');
+    Route::post('/events/{event}/participants/import/clear', [ParticipantImportController::class, 'destroy'])->name('events.participants.import.destroy');
 
     Route::get('/events/{event}/certificates/preview', [CertificateController::class, 'preview'])->name('events.certificates.preview');
     Route::post('/events/{event}/certificates/generate', [CertificateController::class, 'generate'])->name('events.certificates.generate');

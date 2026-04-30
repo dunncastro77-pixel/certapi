@@ -32,7 +32,7 @@
                 <input id="password_confirmation" name="password_confirmation" type="password" required class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition focus:border-red-400/60 focus:ring-2 focus:ring-red-500/20">
             </div>
 
-            <button type="submit" class="w-full rounded-2xl bg-[linear-gradient(135deg,#DC2626_0%,#ef4444_50%,#1E3A8A_100%)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white shadow-lg shadow-red-950/40 transition hover:translate-y-[-1px]">
+            <button type="submit" class="w-full rounded-2xl bg-[linear-gradient(135deg,#DC2626_0%,#ef4444_50%,#1E3A8A_100%)] px-4 py-3 text-sm font-semibold uppercase tracking-[0.25em] text-white shadow-sm shadow-black/20 transition hover:bg-red-600">
                 Create Admin
             </button>
         </form>

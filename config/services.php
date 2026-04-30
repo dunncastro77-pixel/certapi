@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'certapi' => [
+        'token' => env('CERTAPI_API_TOKEN', 'certapi-local-token'),
+    ],
+
 ];

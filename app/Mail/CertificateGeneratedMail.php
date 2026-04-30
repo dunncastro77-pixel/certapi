@@ -43,8 +43,8 @@ class CertificateGeneratedMail extends Mailable
     {
         return [
             Attachment::fromPath(storage_path('app/private/'.$this->certificate->pdf_path))
-                ->as($this->certificate->certificate_id.'.pdf')
-                ->withMime('application/pdf'),
+                ->as($this->certificate->certificate_id.'.jpg')
+                ->withMime('image/jpeg'),
         ];
     }
 }

@@ -24,7 +24,7 @@ class CertificateFactory extends Factory
             'event_id' => Event::factory(),
             'participant_id' => Participant::factory(),
             'certificate_id' => 'CERT-'.Str::upper(Str::random(10)),
-            'template' => fake()->randomElement(['blue', 'red', 'white']),
+            'template' => fake()->randomElement(['theme_1', 'theme_2', 'theme_3']),
             'pdf_path' => 'certificates/sample.pdf',
             'qr_code_svg' => '<svg></svg>',
             'generated_at' => now(),

@@ -10,7 +10,7 @@
         <link href="https://fonts.bunny.net/css?family=sora:400,500,600,700|instrument-sans:400,500,600" rel="stylesheet" />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(30,58,138,0.28),_transparent_28%),radial-gradient(circle_at_top_right,_rgba(220,38,38,0.18),_transparent_22%),linear-gradient(180deg,_#020617_0%,_#0f172a_100%)] font-sans text-slate-100 antialiased">
+    <body class="min-h-screen bg-slate-950 font-sans text-slate-100 antialiased">
         <div class="lg:grid lg:min-h-screen lg:grid-cols-[280px_1fr]">
             @include('layouts.navigation')
 
@@ -32,7 +32,7 @@
                 @endif
 
                 @isset($header)
-                    <header class="mb-6 rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-black/20 backdrop-blur">
+                    <header class="mb-6 rounded-[2rem] border border-white/10 bg-slate-900/80 p-6 shadow-sm shadow-black/10">
                         {{ $header }}
                     </header>
                 @endisset

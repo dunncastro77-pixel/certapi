@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('event_id')->constrained()->cascadeOnDelete();
             $table->foreignId('participant_id')->unique()->constrained()->cascadeOnDelete();
             $table->string('certificate_id')->unique();
-            $table->string('template', 20)->default('blue');
+            $table->string('template', 20)->default('theme_1');
             $table->string('pdf_path')->nullable();
             $table->longText('qr_code_svg')->nullable();
             $table->timestamp('generated_at')->nullable();

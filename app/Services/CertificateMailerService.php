@@ -8,8 +8,11 @@ use Illuminate\Support\Facades\Mail;
 
 class CertificateMailerService
 {
+    public function __construct(private readonly CertificateGeneratorService $certificateGenerator) {}
+
     public function send(Certificate $certificate): void
     {
+        $certificate = $this->certificateGenerator->ensureImage($certificate);
         $certificate->loadMissing(['event', 'participant']);
 
         Mail::to($certificate->participant->email)->send(new CertificateGeneratedMail($certificate));
